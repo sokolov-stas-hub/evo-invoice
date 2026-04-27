@@ -48,11 +48,17 @@ export async function generatePdf(
     });
   };
 
+  const withDollar = (value: string) => {
+    const trimmed = value.trim();
+    if (!trimmed) return "";
+    return trimmed.includes("$") ? trimmed : `$${trimmed}`;
+  };
+
   // Page 1 fields
   drawText(page1, data.fullName, FIELDS.fullName);
   drawText(page1, data.yearMonth, FIELDS.yearMonth);
-  drawText(page1, data.salaryAmount, FIELDS.salaryAmount);
-  drawText(page1, data.monthlyWage, FIELDS.monthlyWage);
+  drawText(page1, withDollar(data.salaryAmount), FIELDS.salaryAmount);
+  drawText(page1, withDollar(data.monthlyWage), FIELDS.monthlyWage);
 
   data.expenses.forEach((expense, i) => {
     const key = `expense${i + 1}` as keyof typeof FIELDS;
